@@ -1,12 +1,66 @@
-I-commit-to-vote
-================
+# Async AI Product Architect
 
-След като научих за obshestvo.bg исках да се свържа с вас относно кампания, която използва технологии и науката зад поведението на обществото на голям мащаб и цели да увеличи броя на гласуващите хора на предсрочните избори Октомври месец. 
+Replace stakeholder meetings with AI-driven async interviews. Gather requirements from multiple stakeholders in parallel, then get a dev-ready PRD.
 
-Наскоро почнах да се интересувам за нова възникаваща наука, "Social Physics", която иска да обясни правилата, които определят поведението на хората, използвайки математически формули. С това се занимават редица учени като Alex Pentland, директор по поредприемачество в MIT Media Lab, и James Fowler, професор по политика в University of California, San Diego. James Fowler успял да увеличи броя на хората гласували за Президентските избори в САЩ през 2010, като слочил съобщение в facebook, което призовава хората да гласуват, има бутон "I voted", и снимка на хората в facebook, с които имаш най-много интеракции ежедневно (виж приложената снимка към имейла). Събщението достигнало 61 милиона души в деня на изборите и резултатите от изследването показват, че груптата, която получила съобщението заедно със снимките на техните гласивали приятели (98% от хората) за разлика от тези които поличули само съобщението, гласували 2% повече от останалите. Това се дължи на "social pressure" и на факта, че хората, с които имаш най-много интеракции ежедневно, упражняват по-голямо влияние на мнението ти, понеже им имаш по-голямо доверие от останалите хора.
+## How It Works
 
-Предлагам да се организира подобна кампания за предсрочните избори в България, която обаче да трае 1 месец и да има бутон "I commit to vote" заедно с offline елементи (пр. гривни, значки "I commit to vote"), които да опражняват същия "social pressure" върху хората, с които най-често заимодействаш offline, лице в лице.
+1. **Create a project** — Describe what you want to build and list your stakeholders (name, email, role)
+2. **Share interview links** — Each stakeholder gets a unique link to an AI-powered interview tailored to their role
+3. **Stakeholders complete interviews** — The AI asks 8-12 role-specific questions with suggested answers (A/B/C/D) plus a free-text option
+4. **Generate PRD** — Once all interviews are done, AI synthesizes everything into a comprehensive Product Requirements Document with consensus items and flagged conflicts
 
-Предстои ми да се свържа с James Fowler в Сан Диего и да го поканя да стане ментор на проекта. 
+## Tech Stack
 
-Ще се радвам да обсъдим прокета по обстойно и да се чуем по skype тази седмица. 
+- **Framework**: Next.js 15 (App Router, TypeScript)
+- **Database**: PostgreSQL + Drizzle ORM
+- **AI**: Claude API (Anthropic)
+- **Styling**: Tailwind CSS
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- PostgreSQL (via Docker or local install)
+- Anthropic API key
+
+### Setup
+
+```bash
+# Install dependencies
+npm install
+
+# Start PostgreSQL (using Docker)
+docker compose up -d
+
+# Create .env.local from example
+cp .env.example .env.local
+# Edit .env.local with your ANTHROPIC_API_KEY
+
+# Run database migrations
+npx drizzle-kit generate
+npx drizzle-kit migrate
+
+# Start development server
+npm run dev
+```
+
+Visit http://localhost:3000 to create your first project.
+
+## Project Structure
+
+```
+src/
+  app/                    # Next.js App Router pages and API routes
+    api/projects/         # Project CRUD + PRD generation
+    api/interviews/       # Interview state + message handling
+    project/[ownerToken]/ # Owner dashboard
+    interview/[token]/    # Stakeholder interview chat
+  db/
+    schema.ts             # Drizzle ORM schema (projects, stakeholders, messages)
+    index.ts              # Database connection
+  lib/
+    claude.ts             # Claude API client
+    prompts.ts            # AI prompt templates
+  components/             # React components (form, chat, PRD viewer, etc.)
+```
